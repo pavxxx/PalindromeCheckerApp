@@ -21,7 +21,8 @@
  * @author Developer
  * @version 1.0
  */
-import java.util.Stack;
+import java.util.Deque;
+import java.util.ArrayDeque;
 public class PalindromeCheckerApp {
 
     private static final String APP_NAME = "Palindrome Checker Management System";
@@ -38,22 +39,22 @@ public class PalindromeCheckerApp {
     public static void main(String[] args) {
 
         displayWelcomeMessage();
-        String input = "noon";
+        String input = "refer";
 
-        // Create a Stack to store characters
-        Stack<Character> stack = new Stack<>();
+        // Create a Deque to store characters
+        Deque<Character> deque = new ArrayDeque<>();
 
-        // Push each character of the string into the stack
+        // Add each character to the deque
         for (char c : input.toCharArray()) {
-            stack.push(c);
+            deque.addLast(c);
         }
 
-        // Assume palindrome initially
+        // Flag to track palindrome result
         boolean isPalindrome = true;
 
-        // Compare original string with popped characters
-        for (char c : input.toCharArray()) {
-            if (c != stack.pop()) {
+        // Continue comparison while more than one element exists
+        while (deque.size() > 1) {
+            if (!deque.removeFirst().equals(deque.removeLast())) {
                 isPalindrome = false;
                 break;
             }
