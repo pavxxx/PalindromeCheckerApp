@@ -25,33 +25,89 @@ import java.util.Deque;
 import java.util.ArrayDeque;
 public class PalindromeCheckerApp  {
 
-    /**
-     * Application entry point for UC10.
-     *
-     * @param args Command-line arguments
-     */
     public static void main(String[] args) {
 
-        String input = "A man a plan a canal Panama";
+        String input = "level";
 
-        // Normalize string:
-        // Remove all non-alphanumeric characters & convert to lowercase
-        String normalized = input.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
+        System.out.println("========================================");
+        System.out.println("        PALINDROME CHECKER APP          ");
+        System.out.println("========================================");
+        System.out.println("Input: " + input);
 
-        boolean isPalindrome = true;
+        // Choose strategy dynamically
+        PalindromeStrategy strategy;
 
-        // Compare characters from both ends
-        for (int i = 0; i < normalized.length() / 2; i++) {
+        // Change this to new DequeStrategy() to switch algorithm
+        strategy = new StackStrategy();
+        // strategy = new DequeStrategy();
 
-            if (normalized.charAt(i) !=
-                    normalized.charAt(normalized.length() - 1 - i)) {
-                isPalindrome = false;
-                break;
+        boolean result = strategy.check(input);
+
+        System.out.println("Is Palindrome? : " + result);
+        System.out.println("Program execution completed.");
+    }
+}
+
+/*
+ ==========================================================
+ INTERFACE - PalindromeStrategy
+ ==========================================================
+*/
+
+interface PalindromeStrategy {
+    boolean check(String input);
+}
+
+/*
+ ==========================================================
+ CLASS - StackStrategy
+ ==========================================================
+*/
+
+class StackStrategy implements PalindromeStrategy {
+
+    public boolean check(String input) {
+
+        java.util.Stack<Character> stack = new java.util.Stack<>();
+
+        // Push characters
+        for (char c : input.toCharArray()) {
+            stack.push(c);
+        }
+
+        // Compare while popping
+        for (char c : input.toCharArray()) {
+            if (c != stack.pop()) {
+                return false;
             }
         }
 
-        System.out.println("Input : " + input);
-        System.out.println("Normalized : " + normalized);
-        System.out.println("Is Palindrome? : " + isPalindrome);
+        return true;
+    }
+}
+
+/*
+ ==========================================================
+ CLASS - DequeStrategy
+ ==========================================================
+*/
+
+class DequeStrategy implements PalindromeStrategy {
+
+    public boolean check(String input) {
+
+        java.util.Deque<Character> deque = new java.util.LinkedList<>();
+
+        for (char c : input.toCharArray()) {
+            deque.addLast(c);
+        }
+
+        while (deque.size() > 1) {
+            if (deque.removeFirst() != deque.removeLast()) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
