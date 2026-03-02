@@ -21,33 +21,57 @@
  * @author Developer
  * @version 1.0
  */
-
-public class PalindromeCheckerApp {
-
-    private static final String APP_NAME = "Palindrome Checker Management System";
-    private static final String VERSION = "1.0";
+import java.util.Deque;
+import java.util.ArrayDeque;
+public class PalindromeCheckerApp   {
 
     /**
-     * Application entry point.
-     *
-     * This is the first method executed by the JVM
-     * when the program starts.
-     *
+     * Application entry point for UC13.
      * @param args Command-line arguments
      */
     public static void main(String[] args) {
 
-        displayWelcomeMessage();
+        String input = "Level";
+
+        System.out.println("========================================");
+        System.out.println("        PALINDROME PERFORMANCE TEST     ");
+        System.out.println("========================================");
+
+        // Start timing
+        long startTime = System.nanoTime();
+
+        boolean result = checkPalindrome(input);
+
+        // End timing
+        long endTime = System.nanoTime();
+
+        long executionTime = endTime - startTime;
+
+        System.out.println("Input : " + input);
+        System.out.println("Is Palindrome? : " + result);
+        System.out.println("Execution Time : " + executionTime + " ns");
+
+        System.out.println("Program execution completed.");
     }
 
     /**
-     * Displays application welcome message and version.
+     * Simple two-pointer palindrome check
      */
-    private static void displayWelcomeMessage() {
-        System.out.println("===============================================");
-        System.out.println(" Welcome to the " + APP_NAME);
-        System.out.println(" Version: " + VERSION);
-        System.out.println("===============================================");
-        System.out.println("Application started successfully.");
+    private static boolean checkPalindrome(String input) {
+
+        String normalized = input.toLowerCase();
+
+        int start = 0;
+        int end = normalized.length() - 1;
+
+        while (start < end) {
+            if (normalized.charAt(start) != normalized.charAt(end)) {
+                return false;
+            }
+            start++;
+            end--;
+        }
+
+        return true;
     }
 }
